@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14100c">
+<title>Aara Dazzle Jewellery</title>
+<meta name="description" content="Anti-tarnish, waterproof fashion jewellery. Everyday sparkle, elegant, trendy and easy to wear. Order via DM or WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap">
+<style>
+:root{--bg:#14100c;--panel:#1d1812;--line:#3a3024;--gold:#d8b46a;--gold2:#f0d9a2;--cream:#f4ead8;--mute:#b3a58c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--cream);font:400 16px/1.6 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;letter-spacing:.04em;color:var(--gold2);text-decoration:none}
+.btn{display:inline-block;background:var(--gold);color:#1a130a;font-weight:500;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:500 16px Jost,sans-serif}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:none;color:var(--gold2);border:1px solid var(--gold)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.hero{padding:56px 0 64px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(40px,9vw,84px);max-width:11ch;color:var(--gold2)}
+.hero p{max-width:46ch;color:var(--mute);font-size:18px;margin:20px 0 28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(30px,5vw,44px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:52ch}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 16px}
+.cat h3{font-size:22px;color:var(--gold2)}
+.cat p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.feat h3{font-size:24px;color:var(--gold)}
+.feat p{margin:6px 0 0;color:var(--mute)}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:16px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+ol.steps li::before{content:counter(s);width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold2)}
+ol.steps b{display:block;font-weight:500}
+ol.steps span{color:var(--mute)}
+form{display:grid;gap:14px;max-width:520px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select,textarea{background:var(--panel);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:12px;font:400 16px Jost,sans-serif;width:100%}
+textarea{min-height:90px;resize:vertical}
+.cat{cursor:pointer}.cat:hover{border-color:var(--gold)}.cat .go{display:block;margin-top:10px;color:var(--gold);font-size:14px}
+.back{display:inline-block;margin:8px 0 24px;color:var(--gold2)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+.item .mono{height:110px;border-radius:10px;background:linear-gradient(135deg,#2a2218,#14100c);display:grid;place-items:center;font:700 44px "Cormorant Garamond",serif;color:var(--gold)}
+.price{font:600 26px "Cormorant Garamond",serif;color:var(--gold2)}
+.badge{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid;justify-self:start}
+.ok{color:#8fd19e}.low{color:#f0c56a}.out{color:#e58a8a}
+.mute{color:var(--mute);font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+#cartfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 6px 20px #0008}
+#cart{position:fixed;inset:0;z-index:30;background:#000a;display:flex;justify-content:flex-end}
+#cart[hidden]{display:none}
+.panel{width:min(420px,100%);height:100%;background:var(--bg);border-left:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;overflow:auto}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold2);cursor:pointer;font-size:18px}
+footer{padding:36px 0 48px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top">AARA DAZZLE</a>
+  <a class="btn ghost" href="#enquiry">Order now</a>
+</header>
+
+<div id="home"><div class="hero" id="top">
+  <h1>Everyday sparkle that keeps its shine</h1>
+  <p>Anti-tarnish, waterproof fashion jewellery that’s elegant, trendy and easy to wear.</p>
+  <div class="row">
+    <a class="btn" href="#range">See the range</a>
+    <a class="btn ghost" href="https://wa.me/917010828983" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+</div>
+
+<section id="range">
+  <h2>Our collection</h2>
+  <p class="sub">Message us on WhatsApp for designs and prices.</p>
+  <div class="cats">
+    <div class="cat"><h3>Earrings</h3><p>Studs, jhumkas and everyday pairs</p></div>
+    <div class="cat"><h3>Chains</h3><p>Single, linked and double-layer</p></div>
+    <div class="cat"><h3>Bracelets</h3><p>Classic and kada styles</p></div>
+    <div class="cat"><h3>Rings</h3><p>Open and adjustable</p></div>
+    <div class="cat"><h3>Anklets</h3><p>Anklets and kolusu</p></div>
+    <div class="cat"><h3>Hair accessories</h3><p>Clips and everyday hair accessories</p></div>
+  </div>
+</section>
+
+<section id="why">
+  <h2>Why you’ll love Aara Dazzle</h2>
+  <div class="feat" style="margin-top:24px">
+    <div><h3>Anti-tarnish</h3><p>Long-lasting shine that holds up, so it looks new for longer.</p></div>
+    <div><h3>Waterproof</h3><p>Safe for daily wear, from bath to bus stop.</p></div>
+    <div><h3>Premium finish</h3><p>Elegant designs that look far above their price.</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How to order</h2>
+  <p class="sub">Orders are placed by DM or WhatsApp.</p>
+  <ol class="steps">
+    <li><div><b>Pick your pieces</b><span>Browse the range and tell us what you like.</span></div></li>
+    <li><div><b>Get designs and prices</b><span>We reply on WhatsApp or Instagram DM with details.</span></div></li>
+    <li><div><b>Confirm and pay</b><span>Confirm your order with us and complete the payment.</span></div></li>
+    <li><div><b>Receive by courier</b><span>Your order is packed with care and shipped to your door.</span></div></li>
+  </ol>
+</section>
+
+<section id="enquiry">
+  <h2>Place your order</h2>
+  <p class="sub">Fill this in and it opens WhatsApp with your message ready to send.</p>
+  <form id="f">
+    <label>Your name<input id="n" required autocomplete="name"></label>
+    <label>Phone number<input id="s" type="tel" autocomplete="tel"></label>
+    <label>City<input id="c" autocomplete="address-level2"></label>
+    <label>Interested in
+      <select id="p">
+        <option>Not sure yet</option><option>Earrings</option><option>Chains</option><option>Bracelets and kadas</option><option>Rings</option><option>Anklets and kolusu</option><option>Hair accessories</option>
+      </select>
+    </label>
+    <label>Message (optional)<textarea id="m"></textarea></label>
+    <button class="btn" type="submit">Send on WhatsApp</button>
+  </form>
+</section>
+
+</div><div id="catpage" hidden></div>
+<footer>
+  <span>© Aara Dazzle Jewellery</span>
+  <a href="https://instagram.com/theaaradazzle" target="_blank" rel="noopener">@theaaradazzle on Instagram</a>
+  <a href="https://wa.me/917010828983" target="_blank" rel="noopener">WhatsApp 70108 28983</a>
+</footer>
+</div>
+<button class="btn" id="cartfab" type="button">Cart (<span id="cc">0</span>)</button>
+<div id="cart" hidden><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="btn ghost" id="cx" type="button">Close</button></div><div id="lines"></div><div class="line"><b>Total</b><b id="tot">₹0</b></div><p class="sub">Delivery charges are confirmed on WhatsApp.</p><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a></div></div>
+<script>
+(function(){
+// s = stock count per item. Leave it out for "In stock", 0 = Out of stock, 1-5 shows "Only N left".
+var CATS={
+earrings:{t:"Earrings",d:"Studs, jhumkas and everyday pairs",items:[{id:"ear",n:"Earrings",p:45,note:"Starting price. Final price depends on the design."}]},
+chains:{t:"Chains",d:"Single, linked and double-layer",items:[{id:"chn",n:"Chain",p:99},{id:"cmp",n:"Compo chain",p:199},{id:"dbl",n:"Double-layer linked chain",p:220}]},
+bracelets:{t:"Bracelets",d:"Classic and kada styles",items:[{id:"brc",n:"Bracelet",p:99,v:["Classic White","Royal Red","Soft Pink","Emerald Green","Dark Blue"]},{id:"kad",n:"Kada bracelet",p:149}]},
+rings:{t:"Rings",d:"Open and adjustable",items:[{id:"rng",n:"Ring",p:69}]},
+anklets:{t:"Anklets",d:"Anklets and kolusu",items:[{id:"ank",n:"Anklet",p:180},{id:"kol",n:"Kolusu",p:199}]},
+hair:{t:"Hair accessories",d:"Clips and everyday hair accessories",items:[{id:"hac",n:"Hair accessory",p:5}]}
+};
+var $=function(i){return document.getElementById(i)},cart={};
+try{cart=JSON.parse(localStorage.getItem("aara-cart"))||{}}catch(e){cart={}}
+function save(){try{localStorage.setItem("aara-cart",JSON.stringify(cart))}catch(e){}}
+function st(i){var s=i.s;if(s===0)return["Out of stock","out"];if(typeof s==="number"&&s<=5)return["Only "+s+" left","low"];return["In stock","ok"]}
+function renderCat(id){var c=CATS[id],h='<a class="back" href="#range">← All categories</a><h2>'+c.t+'</h2><p class="sub">'+c.d+'</p><div class="items">';
+c.items.forEach(function(i,x){var s=st(i),o="";if(i.v)o='<label>Colour<select>'+i.v.map(function(v){return"<option>"+v+"</option>"}).join("")+'</select></label>';
+h+='<div class="item"><div class="mono">'+i.n.charAt(0)+'</div><h3>'+i.n+'</h3><div class="price">'+(i.note?"from ":"")+'₹'+i.p+'</div><span class="badge '+s[1]+'">'+s[0]+'</span>'+(i.note?'<div class="mute">'+i.note+'</div>':'')+o+'<button class="btn" data-add="'+id+':'+x+'"'+(i.s===0?' disabled':'')+'>'+(i.s===0?'Unavailable':'Add to cart')+'</button></div>'});
+$("catpage").innerHTML=h+'</div>'}
+$("catpage").addEventListener("click",function(e){var b=e.target.closest("[data-add]");if(!b)return;var a=b.dataset.add.split(":"),i=CATS[a[0]].items[a[1]],sel=b.parentNode.querySelector("select"),v=sel?sel.value:"",k=i.id+"|"+v,l=cart[k]||(cart[k]={n:i.n,v:v,p:i.p,q:0,max:typeof i.s==="number"?i.s:99});if(l.q<l.max)l.q++;save();draw();b.textContent="Added ✓";setTimeout(function(){b.textContent="Add to cart"},1200)});
+function draw(){var ks=Object.keys(cart).filter(function(k){return cart[k].q>0}),n=0,t=0,h="",ms=[];
+ks.forEach(function(k){var l=cart[k];n+=l.q;t+=l.q*l.p;ms.push("- "+l.n+(l.v?" ("+l.v+")":"")+" x"+l.q+" = ₹"+l.q*l.p);h+='<div class="line"><div><b>'+l.n+'</b>'+(l.v?'<div class="mute">'+l.v+'</div>':'')+'</div><div>₹'+l.q*l.p+'</div><div class="qty"><button data-q="'+k+'" data-d="-1" aria-label="Remove one">−</button>'+l.q+'<button data-q="'+k+'" data-d="1" aria-label="Add one">+</button></div></div>'});
+$("cc").textContent=n;$("lines").innerHTML=h||'<p class="sub">Your cart is empty.</p>';$("tot").textContent="₹"+t;
+$("wa").href="https://wa.me/917010828983?text="+encodeURIComponent("Hi Aara Dazzle, I’d like to order:\n"+ms.join("\n")+"\nTotal: ₹"+t);$("wa").style.display=n?"":"none"}
+$("lines").addEventListener("click",function(e){var b=e.target.closest("[data-q]");if(!b)return;var l=cart[b.dataset.q];l.q=Math.max(0,Math.min(l.max,l.q+ +b.dataset.d));if(!l.q)delete cart[b.dataset.q];save();draw()});
+$("cartfab").onclick=function(){$("cart").hidden=false};$("cx").onclick=function(){$("cart").hidden=true};
+$("cart").onclick=function(e){if(e.target===this)this.hidden=true};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("cart").hidden=true});
+var map={"Earrings":"earrings","Chains":"chains","Bracelets":"bracelets","Rings":"rings","Anklets":"anklets","Hair accessories":"hair"};
+document.querySelectorAll(".cat").forEach(function(c){var id=map[c.querySelector("h3").textContent];if(!id)return;c.tabIndex=0;c.setAttribute("role","link");var g=document.createElement("span");g.className="go";g.textContent="View and order →";c.appendChild(g);var go=function(){location.hash="cat-"+id};c.onclick=go;c.onkeydown=function(e){if(e.key==="Enter")go()}});
+function route(){var h=location.hash.slice(1),m=/^cat-(\w+)$/.exec(h);
+if(m&&CATS[m[1]]){$("home").hidden=true;$("catpage").hidden=false;renderCat(m[1]);window.scrollTo(0,0)}
+else{$("catpage").hidden=true;$("home").hidden=false;var el=h&&$(h);if(el)el.scrollIntoView()}}
+addEventListener("hashchange",route);draw();route();
+})();
+</script>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var g=function(i){return document.getElementById(i).value.trim()};
+  var t='Hi Aara Dazzle, I’d like to place an order.\nName: '+g('n')+'\nPhone: '+(g('s')||'-')+'\nCity: '+(g('c')||'-')+'\nInterested in: '+g('p')+(g('m')?'\nMessage: '+g('m'):'');
+  window.open('https://wa.me/917010828983?text='+encodeURIComponent(t),'_blank','noopener');
+});
+</script>
+</body>
+</html>
