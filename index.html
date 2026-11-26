@@ -47,9 +47,36 @@ textarea{min-height:90px;resize:vertical}
 .cat{cursor:pointer}.cat:hover{border-color:var(--gold)}.cat .go{display:block;margin-top:10px;color:var(--gold);font-size:14px}
 .back{display:inline-block;margin:8px 0 24px;color:var(--gold2)}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}
-.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
 .item .mono{height:110px;border-radius:10px;background:linear-gradient(135deg,#2a2218,#14100c);display:grid;place-items:center;font:700 44px "Cormorant Garamond",serif;color:var(--gold)}
 .price{font:600 26px "Cormorant Garamond",serif;color:var(--gold2)}
+.pic{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:10px;overflow:hidden;background:none;cursor:pointer}
+.pic img,.pic .mono{width:100%;height:100%;object-fit:cover}
+.eye{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:#14100ccc;color:var(--gold2);display:grid;place-items:center;border:1px solid var(--line)}
+.tag{font-size:13px;color:var(--gold);letter-spacing:.04em}
+.item h3{font-size:22px}
+.price small{font:400 14px Jost,sans-serif;color:var(--mute)}
+.step{display:inline-flex;align-items:center;gap:16px;border:1px solid var(--gold);border-radius:999px;padding:3px}
+.step button,.zbtn button{width:38px;height:38px;border-radius:50%;border:0;background:var(--gold);color:#1a130a;font-size:20px;cursor:pointer}
+.step button[disabled]{opacity:.4;cursor:not-allowed}
+.step b{font-weight:500;font-size:16px;min-width:20px;text-align:center}
+.step button{width:30px;height:30px;font-size:17px}
+.item .price,.pvd .price{margin-top:8px}
+.item .badge,.pvd .badge{margin:6px 0}
+.item .act,.pvd .act{margin-top:12px}
+#pv{position:fixed;inset:0;z-index:40;background:#000c;display:grid;place-items:center;padding:16px}
+#pv[hidden]{display:none}
+.pvbox{position:relative;width:min(900px,100%);max-height:100%;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:56px 20px 20px}
+#pvx{position:absolute;right:12px;top:12px}
+#pvb{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.zoom{position:relative}
+.zbox{aspect-ratio:1;overflow:hidden;border-radius:12px;cursor:zoom-in;background:#000}
+.zbox .zi{width:100%;height:100%;object-fit:cover;transition:transform .2s}
+.zbox .mono{display:grid;place-items:center;background:linear-gradient(135deg,#2a2218,#14100c);font:700 120px "Cormorant Garamond",serif;color:var(--gold)}
+.zbtn{position:absolute;left:10px;bottom:10px;display:flex;gap:8px}
+.pvd{display:grid;gap:12px;align-content:start}
+.pvd h2{font-size:30px}
+.pvd p{margin:0}
 .badge{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid;justify-self:start}
 .ok{color:#8fd19e}.low{color:#f0c56a}.out{color:#e58a8a}
 .mute{color:var(--mute);font-size:14px}
@@ -136,36 +163,61 @@ footer{padding:36px 0 48px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12p
   <a href="https://wa.me/917010828983" target="_blank" rel="noopener">WhatsApp 70108 28983</a>
 </footer>
 </div>
+<div id="pv" hidden role="dialog" aria-modal="true" aria-label="Product details"><div class="pvbox"><button class="btn ghost" id="pvx" type="button">Close</button><div id="pvb"></div></div></div>
 <button class="btn" id="cartfab" type="button">Cart (<span id="cc">0</span>)</button>
 <div id="cart" hidden><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="btn ghost" id="cx" type="button">Close</button></div><div id="lines"></div><div class="line"><b>Total</b><b id="tot">₹0</b></div><p class="sub">Delivery charges are confirmed on WhatsApp.</p><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a></div></div>
 <script>
 (function(){
 // s = stock count per item. Leave it out for "In stock", 0 = Out of stock, 1-5 shows "Only N left".
+// Per item: tag = small label, n = product name, p = price, s = stock count (leave out = In stock, 0 = Out of stock),
+// img = photo path like "images/pearl.jpg", d = description (optional), v = colour options (optional)
 var CATS={
-earrings:{t:"Earrings",d:"Studs, jhumkas and everyday pairs",items:[{id:"ear",n:"Earrings",p:45,note:"Starting price. Final price depends on the design."}]},
-chains:{t:"Chains",d:"Single, linked and double-layer",items:[{id:"chn",n:"Chain",p:99},{id:"cmp",n:"Compo chain",p:199},{id:"dbl",n:"Double-layer linked chain",p:220}]},
-bracelets:{t:"Bracelets",d:"Classic and kada styles",items:[{id:"brc",n:"Bracelet",p:99,v:["Classic White","Royal Red","Soft Pink","Emerald Green","Dark Blue"]},{id:"kad",n:"Kada bracelet",p:149}]},
-rings:{t:"Rings",d:"Open and adjustable",items:[{id:"rng",n:"Ring",p:69}]},
-anklets:{t:"Anklets",d:"Anklets and kolusu",items:[{id:"ank",n:"Anklet",p:180},{id:"kol",n:"Kolusu",p:199}]},
-hair:{t:"Hair accessories",d:"Clips and everyday hair accessories",items:[{id:"hac",n:"Hair accessory",p:5}]}
+earrings:{t:"Earrings",d:"Studs, jhumkas and everyday pairs",items:[{id:"ear",tag:"Earring",n:"Anti-tarnish Earrings",p:45,note:"Starting price. Final price depends on the design."}]},
+chains:{t:"Chains",d:"Single, linked and double-layer",items:[{id:"chn",tag:"Chain",n:"Anti-tarnish Chain",p:99},{id:"cmp",tag:"Chain",n:"Anti-tarnish Compo Chain",p:199},{id:"dbl",tag:"Chain",n:"Anti-tarnish Double-layer Linked Chain",p:220}]},
+bracelets:{t:"Bracelets",d:"Classic and kada styles",items:[{id:"brc",tag:"Bracelet",n:"Anti-tarnish Bracelets",p:99,v:["Classic White","Royal Red","Soft Pink","Emerald Green","Dark Blue"]},{id:"kad",tag:"Kada",n:"Premium 316L Anti-tarnish Broad Kada",p:149}]},
+rings:{t:"Rings",d:"Open and adjustable",items:[{id:"rng",tag:"Ring",n:"Anti-tarnish Ring",p:69}]},
+anklets:{t:"Anklets",d:"Anklets and kolusu",items:[{id:"ank",tag:"Anklet",n:"Anti-tarnish Anklet",p:180},{id:"kol",tag:"Kolusu",n:"Anti-tarnish Kolusu",p:199}]},
+hair:{t:"Hair accessories",d:"Clips and everyday hair accessories",items:[{id:"hac",tag:"Hair accessory",n:"Hair Accessory",p:5}]}
 };
 var $=function(i){return document.getElementById(i)},cart={};
 try{cart=JSON.parse(localStorage.getItem("aara-cart"))||{}}catch(e){cart={}}
 function save(){try{localStorage.setItem("aara-cart",JSON.stringify(cart))}catch(e){}}
 function st(i){var s=i.s;if(s===0)return["Out of stock","out"];if(typeof s==="number"&&s<=5)return["Only "+s+" left","low"];return["In stock","ok"]}
-function renderCat(id){var c=CATS[id],h='<a class="back" href="#range">← All categories</a><h2>'+c.t+'</h2><p class="sub">'+c.d+'</p><div class="items">';
-c.items.forEach(function(i,x){var s=st(i),o="";if(i.v)o='<label>Colour<select>'+i.v.map(function(v){return"<option>"+v+"</option>"}).join("")+'</select></label>';
-h+='<div class="item"><div class="mono">'+i.n.charAt(0)+'</div><h3>'+i.n+'</h3><div class="price">'+(i.note?"from ":"")+'₹'+i.p+'</div><span class="badge '+s[1]+'">'+s[0]+'</span>'+(i.note?'<div class="mute">'+i.note+'</div>':'')+o+'<button class="btn" data-add="'+id+':'+x+'"'+(i.s===0?' disabled':'')+'>'+(i.s===0?'Unavailable':'Add to cart')+'</button></div>'});
-$("catpage").innerHTML=h+'</div>'}
-$("catpage").addEventListener("click",function(e){var b=e.target.closest("[data-add]");if(!b)return;var a=b.dataset.add.split(":"),i=CATS[a[0]].items[a[1]],sel=b.parentNode.querySelector("select"),v=sel?sel.value:"",k=i.id+"|"+v,l=cart[k]||(cart[k]={n:i.n,v:v,p:i.p,q:0,max:typeof i.s==="number"?i.s:99});if(l.q<l.max)l.q++;save();draw();b.textContent="Added ✓";setTimeout(function(){b.textContent="Add to cart"},1200)});
+var DESC="Anti-tarnish and waterproof, with long-lasting shine. Elegant, trendy and easy to wear.";
+var EYE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+function mx(i){return typeof i.s==="number"?i.s:99}
+function find(r){var a=r.split(":");return CATS[a[0]].items[a[1]]}
+function pic(i){return i.img?'<img class="zi" src="'+i.img+'" alt="'+i.n+'">':'<div class="mono zi">'+i.n.charAt(0)+'</div>'}
+function opts(i){return i.v?'<label>Colour<select>'+i.v.map(function(v){return"<option>"+v+"</option>"}).join("")+'</select></label>':""}
+function paint(b){var i=find(b.dataset.ref),sel=b.parentNode.querySelector("select"),v=sel?sel.value:"",l=cart[i.id+"|"+v],q=l?l.q:0;
+b.innerHTML=i.s===0?'<button class="btn" disabled>Unavailable</button>':q?'<div class="step"><button data-d="-1" aria-label="Remove one">\u2212</button><b>'+q+'</b><button data-d="1" aria-label="Add one"'+(q>=mx(i)?" disabled":"")+'>+</button></div>':'<button class="btn" data-d="1">Add to cart</button>'}
+function paintAll(){document.querySelectorAll("[data-ref]").forEach(paint)}
+function renderCat(id){var c=CATS[id],h='<a class="back" href="#range">\u2190 All categories</a><h2>'+c.t+'</h2><p class="sub">'+c.d+'</p><div class="items">';
+c.items.forEach(function(i,x){var s=st(i),r=id+":"+x;
+h+='<div class="item"><button class="pic" data-view="'+r+'" aria-label="View '+i.n+'">'+pic(i)+'<span class="eye">'+EYE+'</span></button><div class="tag">'+i.tag+'</div><h3>'+i.n+'</h3><div class="price">'+(i.note?"from ":"")+'\u20b9'+i.p+' <small>/ pc</small></div><span class="badge '+s[1]+'">'+s[0]+'</span>'+opts(i)+'<div class="act" data-ref="'+r+'"></div></div>'});
+$("catpage").innerHTML=h+"</div>";paintAll()}
+var zl=1;
+function zoom(n,e){var z=document.querySelector("#zbox .zi");if(!z)return;zl=Math.max(1,Math.min(3,n));var bx=$("zbox");if(e){var r=bx.getBoundingClientRect();z.style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%"}z.style.transform="scale("+zl+")";bx.style.cursor=zl>1?"zoom-out":"zoom-in"}
+function openPv(r){var i=find(r),s=st(i);zl=1;
+$("pvb").innerHTML='<div class="zoom"><div class="zbox" id="zbox">'+pic(i)+'</div><div class="zbtn"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">\u2212</button></div></div><div class="pvd"><div class="tag">'+i.tag+'</div><h2>'+i.n+'</h2><div class="price">'+(i.note?"from ":"")+'\u20b9'+i.p+' <small>/ pc</small></div><span class="badge '+s[1]+'">'+s[0]+'</span><p class="mute">'+(i.d||DESC)+(i.note?" "+i.note:"")+'</p>'+opts(i)+'<div><b>Order Quantity</b>'+(typeof i.s==="number"&&i.s>0?'<div class="mute">Maximum available: '+i.s+' units</div>':"")+'</div><div class="act" data-ref="'+r+'"></div></div>';
+paintAll();$("pv").hidden=false;$("pvx").focus()}
+document.addEventListener("click",function(e){var t=e.target,b;
+if(b=t.closest("[data-view]")){openPv(b.dataset.view);return}
+if(b=t.closest("[data-ref] [data-d]")){var box=b.closest("[data-ref]"),i=find(box.dataset.ref),sel=box.parentNode.querySelector("select"),v=sel?sel.value:"",k=i.id+"|"+v,l=cart[k]||(cart[k]={n:i.n,v:v,p:i.p,q:0,max:mx(i)});l.max=mx(i);l.q=Math.max(0,Math.min(l.max,l.q+ +b.dataset.d));if(!l.q)delete cart[k];save();draw();return}
+if(b=t.closest("[data-z]")){zoom(zl+ +b.dataset.z);return}
+if(t.closest("#zbox")){zoom(zl>1?1:2,e)}});
+document.addEventListener("change",function(e){if(e.target.closest("#catpage,#pvb"))paintAll()});
+document.addEventListener("mousemove",function(e){if(zl>1&&e.target.closest("#zbox"))zoom(zl,e)});
+$("pvx").onclick=function(){$("pv").hidden=true};
+$("pv").onclick=function(e){if(e.target===this)this.hidden=true};
 function draw(){var ks=Object.keys(cart).filter(function(k){return cart[k].q>0}),n=0,t=0,h="",ms=[];
 ks.forEach(function(k){var l=cart[k];n+=l.q;t+=l.q*l.p;ms.push("- "+l.n+(l.v?" ("+l.v+")":"")+" x"+l.q+" = ₹"+l.q*l.p);h+='<div class="line"><div><b>'+l.n+'</b>'+(l.v?'<div class="mute">'+l.v+'</div>':'')+'</div><div>₹'+l.q*l.p+'</div><div class="qty"><button data-q="'+k+'" data-d="-1" aria-label="Remove one">−</button>'+l.q+'<button data-q="'+k+'" data-d="1" aria-label="Add one">+</button></div></div>'});
 $("cc").textContent=n;$("lines").innerHTML=h||'<p class="sub">Your cart is empty.</p>';$("tot").textContent="₹"+t;
-$("wa").href="https://wa.me/917010828983?text="+encodeURIComponent("Hi Aara Dazzle, I’d like to order:\n"+ms.join("\n")+"\nTotal: ₹"+t);$("wa").style.display=n?"":"none"}
+$("wa").href="https://wa.me/917010828983?text="+encodeURIComponent("Hi Aara Dazzle, I’d like to order:\n"+ms.join("\n")+"\nTotal: ₹"+t);$("wa").style.display=n?"":"none";paintAll()}
 $("lines").addEventListener("click",function(e){var b=e.target.closest("[data-q]");if(!b)return;var l=cart[b.dataset.q];l.q=Math.max(0,Math.min(l.max,l.q+ +b.dataset.d));if(!l.q)delete cart[b.dataset.q];save();draw()});
 $("cartfab").onclick=function(){$("cart").hidden=false};$("cx").onclick=function(){$("cart").hidden=true};
 $("cart").onclick=function(e){if(e.target===this)this.hidden=true};
-document.addEventListener("keydown",function(e){if(e.key==="Escape")$("cart").hidden=true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("cart").hidden=true;$("pv").hidden=true}});
 var map={"Earrings":"earrings","Chains":"chains","Bracelets":"bracelets","Rings":"rings","Anklets":"anklets","Hair accessories":"hair"};
 document.querySelectorAll(".cat").forEach(function(c){var id=map[c.querySelector("h3").textContent];if(!id)return;c.tabIndex=0;c.setAttribute("role","link");var g=document.createElement("span");g.className="go";g.textContent="View and order →";c.appendChild(g);var go=function(){location.hash="cat-"+id};c.onclick=go;c.onkeydown=function(e){if(e.key==="Enter")go()}});
 function route(){var h=location.hash.slice(1),m=/^cat-(\w+)$/.exec(h);
