@@ -29,9 +29,9 @@ section{padding:56px 0;border-bottom:1px solid var(--line)}
 section h2{font-size:clamp(30px,5vw,44px);margin-bottom:8px}
 .sub{color:var(--mute);margin:0 0 28px;max-width:52ch}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.cat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 16px}
-.cat h3{font-size:22px;color:var(--gold2)}
-.cat p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.cat{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cat h3{font-size:19px;color:var(--gold2)}
+.cat p{margin:2px 0 0;color:var(--mute);font-size:13px;line-height:1.35}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
 .feat h3{font-size:24px;color:var(--gold)}
 .feat p{margin:6px 0 0;color:var(--mute)}
@@ -50,7 +50,7 @@ textarea{min-height:90px;resize:vertical}
 .item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
 .item .mono{height:110px;border-radius:10px;background:linear-gradient(135deg,#2a2218,#14100c);display:grid;place-items:center;font:700 44px "Cormorant Garamond",serif;color:var(--gold)}
 .price{font:600 26px "Cormorant Garamond",serif;color:var(--gold2)}
-.pic{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:10px;overflow:hidden;background:none;cursor:pointer}
+.pic{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:10px;overflow:hidden;background:none;cursor:pointer}
 .pic img,.pic .mono{width:100%;height:100%;object-fit:cover}
 .eye{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:#14100ccc;color:var(--gold2);display:grid;place-items:center;border:1px solid var(--line)}
 .tag{font-size:13px;color:var(--gold);letter-spacing:.04em}
@@ -70,7 +70,7 @@ textarea{min-height:90px;resize:vertical}
 #pvx{position:absolute;right:12px;top:12px}
 #pvb{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .zoom{position:relative}
-.zbox{aspect-ratio:1;overflow:hidden;border-radius:12px;cursor:zoom-in;background:#000}
+.zbox{aspect-ratio:3/4;overflow:hidden;border-radius:12px;cursor:zoom-in;background:#000}
 .zbox .zi{width:100%;height:100%;object-fit:cover;transition:transform .2s}
 .zbox .mono{display:grid;place-items:center;background:linear-gradient(135deg,#2a2218,#14100c);font:700 120px "Cormorant Garamond",serif;color:var(--gold)}
 .zbtn{position:absolute;left:10px;bottom:10px;display:flex;gap:8px}
@@ -109,14 +109,7 @@ footer{padding:36px 0 48px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12p
 <section id="range">
   <h2>Our collection</h2>
   <p class="sub">Message us on WhatsApp for designs and prices.</p>
-  <div class="cats">
-    <div class="cat"><h3>Earrings</h3><p>Studs, jhumkas and everyday pairs</p></div>
-    <div class="cat"><h3>Chains</h3><p>Single, linked and double-layer</p></div>
-    <div class="cat"><h3>Bracelets</h3><p>Classic and kada styles</p></div>
-    <div class="cat"><h3>Rings</h3><p>Open and adjustable</p></div>
-    <div class="cat"><h3>Anklets</h3><p>Anklets and kolusu</p></div>
-    <div class="cat"><h3>Hair accessories</h3><p>Clips and everyday hair accessories</p></div>
-  </div>
+  <div class="cats" id="cats"></div>
 </section>
 
 <section id="why">
@@ -168,16 +161,145 @@ footer{padding:36px 0 48px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12p
 <div id="cart" hidden><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="btn ghost" id="cx" type="button">Close</button></div><div id="lines"></div><div class="line"><b>Total</b><b id="tot">₹0</b></div><p class="sub">Delivery charges are confirmed on WhatsApp.</p><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a></div></div>
 <script>
 (function(){
-// s = stock count per item. Leave it out for "In stock", 0 = Out of stock, 1-5 shows "Only N left".
-// Per item: tag = small label, n = product name, p = price, s = stock count (leave out = In stock, 0 = Out of stock),
-// img = photo path like "images/pearl.jpg", d = description (optional), v = colour options (optional)
+// Per item: tag = small label, n = product name, p = price (leave out = "Price on request"),
+// s = stock count (leave out = In stock, 0 = Out of stock), img = file name inside the images folder, without .jpg, d = description
+// Photo keys are the original file names (ex: Kada_Price199_12), so you can find any product easily.
 var CATS={
-earrings:{t:"Earrings",d:"Studs, jhumkas and everyday pairs",items:[{id:"ear",tag:"Earring",n:"Anti-tarnish Earrings",p:45,note:"Starting price. Final price depends on the design."}]},
-chains:{t:"Chains",d:"Single, linked and double-layer",items:[{id:"chn",tag:"Chain",n:"Anti-tarnish Chain",p:99},{id:"cmp",tag:"Chain",n:"Anti-tarnish Compo Chain",p:199},{id:"dbl",tag:"Chain",n:"Anti-tarnish Double-layer Linked Chain",p:220}]},
-bracelets:{t:"Bracelets",d:"Classic and kada styles",items:[{id:"brc",tag:"Bracelet",n:"Anti-tarnish Bracelets",p:99,v:["Classic White","Royal Red","Soft Pink","Emerald Green","Dark Blue"]},{id:"kad",tag:"Kada",n:"Premium 316L Anti-tarnish Broad Kada",p:149}]},
-rings:{t:"Rings",d:"Open and adjustable",items:[{id:"rng",tag:"Ring",n:"Anti-tarnish Ring",p:69}]},
-anklets:{t:"Anklets",d:"Anklets and kolusu",items:[{id:"ank",tag:"Anklet",n:"Anti-tarnish Anklet",p:180},{id:"kol",tag:"Kolusu",n:"Anti-tarnish Kolusu",p:199}]},
-hair:{t:"Hair accessories",d:"Clips and everyday hair accessories",items:[{id:"hac",tag:"Hair accessory",n:"Hair Accessory",p:5}]}
+earrings:{t:"Earrings",d:"Earring, ear cuff, 2nd stud",subs:{
+ earring:{t:"Earring",items:[
+  {id:"Earing_Price70",tag:"Earring",n:"Earring 01",p:70,s:1,img:"Earing_Price70"},
+  {id:"Earing_Price90",tag:"Earring",n:"Earring 02",p:90,s:1,img:"Earing_Price90"},
+  {id:"Earing_Price99",tag:"Earring",n:"Earring 03",p:99,s:1,img:"Earing_Price99"},
+  {id:"Earing_Price110",tag:"Earring",n:"Earring 04",p:110,s:1,img:"Earing_Price110"},
+  {id:"Earing_Price110_1",tag:"Earring",n:"Earring 05",p:110,s:1,img:"Earing_Price110_1"},
+  {id:"Earing_Price110_2",tag:"Earring",n:"Earring 06",p:110,s:1,img:"Earing_Price110_2"},
+  {id:"Earing_Price118",tag:"Earring",n:"Earring 07",p:118,s:1,img:"Earing_Price118"},
+  {id:"Earing_Price118_1",tag:"Earring",n:"Earring 08",p:118,s:1,img:"Earing_Price118_1"},
+  {id:"Earing_Price120",tag:"Earring",n:"Earring 09",p:120,s:1,img:"Earing_Price120"},
+  {id:"Earing_Price120_1",tag:"Earring",n:"Earring 10",p:120,s:1,img:"Earing_Price120_1"},
+  {id:"Earing_Price138",tag:"Earring",n:"Earring 11",p:138,s:1,img:"Earing_Price138"},
+  {id:"Earing_Price150",tag:"Earring",n:"Earring 12",p:150,s:1,img:"Earing_Price150"},
+  {id:"Earing_Price150_1",tag:"Earring",n:"Earring 13",p:150,s:1,img:"Earing_Price150_1"},
+  {id:"Earing_Price160",tag:"Earring",n:"Earring 14",p:160,s:1,img:"Earing_Price160"},
+  {id:"Earing_Price230",tag:"Earring",n:"Earring 15",p:230,s:1,img:"Earing_Price230"},
+  {id:"Earing_Price250",tag:"Earring",n:"Earring 16",p:250,s:1,img:"Earing_Price250"},
+  {id:"Earing_Price250_1",tag:"Earring",n:"Earring 17",p:250,s:1,img:"Earing_Price250_1"},
+  {id:"Earing_Price250_2",tag:"Earring",n:"Earring 18",p:250,s:1,img:"Earing_Price250_2"},
+  {id:"Earing_Price250_3",tag:"Earring",n:"Earring 19",p:250,s:1,img:"Earing_Price250_3"},
+  {id:"Earing_Price250_4",tag:"Earring",n:"Earring 20",p:250,s:1,img:"Earing_Price250_4"}]},
+ cuff:{t:"Ear cuff",items:[
+  {id:"EarCuff_Price129_Count2",tag:"Ear cuff",n:"Ear Cuff 01",p:129,s:2,img:"EarCuff_Price129_Count2"},
+  {id:"EarCuff_Price149_Count2",tag:"Ear cuff",n:"Ear Cuff 02",p:149,s:2,img:"EarCuff_Price149_Count2"}]},
+ stud:{t:"2nd Stud",items:[
+  {id:"SecondStude_Price60",tag:"2nd stud",n:"2nd Stud 01",p:60,s:1,img:"SecondStude_Price60"},
+  {id:"SecondStude_Price60_1",tag:"2nd stud",n:"2nd Stud 02",p:60,s:1,img:"SecondStude_Price60_1"},
+  {id:"SecondStude_Price60_2",tag:"2nd stud",n:"2nd Stud 03",p:60,s:1,img:"SecondStude_Price60_2"},
+  {id:"SecondStude_Price140",tag:"2nd stud",n:"2nd Stud 04",p:140,s:1,img:"SecondStude_Price140"},
+  {id:"SecondStude_Price160",tag:"2nd stud",n:"2nd Stud 05",p:160,s:1,img:"SecondStude_Price160"},
+  {id:"SecondStude_Price180",tag:"2nd stud",n:"2nd Stud 06",p:180,s:1,img:"SecondStude_Price180"},
+  {id:"SecondStude_Price180_1",tag:"2nd stud",n:"2nd Stud 07",p:180,s:1,img:"SecondStude_Price180_1"},
+  {id:"SecondStude_Price180_2",tag:"2nd stud",n:"2nd Stud 08",p:180,s:1,img:"SecondStude_Price180_2"},
+  {id:"SecondStude_Price180_3",tag:"2nd stud",n:"2nd Stud 09",p:180,s:1,img:"SecondStude_Price180_3"}]}}},
+anklets:{t:"Anklets",d:"Anklet, kolusu",subs:{
+ anklet:{t:"Anklet",items:[
+  {id:"Anklet_Price250",tag:"Anklet",n:"Anklet 01",p:250,s:1,img:"Anklet_Price250"},
+  {id:"Anklet_Price250_Count2",tag:"Anklet",n:"Anklet 02",p:250,s:2,img:"Anklet_Price250_Count2"},
+  {id:"Anklet_Price250_1",tag:"Anklet",n:"Anklet 03",p:250,s:1,img:"Anklet_Price250_1"},
+  {id:"Anklet_Price270",tag:"Anklet",n:"Anklet 04",p:270,s:1,img:"Anklet_Price270"},
+  {id:"Anklet_Price270_1",tag:"Anklet",n:"Anklet 05",p:270,s:1,img:"Anklet_Price270_1"}]},
+ kolusu:{t:"Kolusu",items:[
+  {id:"Kolusu_Price199",tag:"Kolusu",n:"Kolusu 01",p:199,s:1,img:"Kolusu_Price199"},
+  {id:"Kolusu_Price270",tag:"Kolusu",n:"Kolusu 02",p:270,s:1,img:"Kolusu_Price270"},
+  {id:"Kolusu_Price270_1",tag:"Kolusu",n:"Kolusu 03",p:270,s:1,img:"Kolusu_Price270_1"}]}}},
+chains:{t:"Chains",d:"Chain, double-layer, rose gold",subs:{
+ chain:{t:"Chain",items:[
+  {id:"chn1",tag:"Chain",n:"Gold Heart Pendant Chain",p:99,img:"p03"},
+  {id:"chn2",tag:"Chain",n:"Round Stone Pendant Chain",p:99,img:"p04"},
+  {id:"chn3",tag:"Chain",n:"Heart Stone Pendant Chain",p:99,img:"p05"},
+  {id:"chn4",tag:"Chain",n:"Heart Halo Pendant Chain",p:99,img:"p06"}]},
+ double:{t:"Double-layer Chain",items:[{id:"dbl",tag:"Chain",n:"Anti-tarnish Double-layer Chain",p:220}]},
+ rose:{t:"Rose Gold Chain",items:[{id:"rsg",tag:"Chain",n:"Anti-tarnish Rose Gold Chain"}]}}},
+rings:{t:"Rings",d:"Gold, rose gold, silver",items:[
+  {id:"SilverRing_Price60",tag:"Ring",n:"Silver Ring",p:60,s:1,img:"SilverRing_Price60"},
+  {id:"Gold_Price70",tag:"Ring",n:"Gold Ring",p:70,s:1,img:"Gold_Price70"},
+  {id:"RoseGold_Price80",tag:"Ring",n:"Rose Gold Ring",p:80,s:1,img:"RoseGold_Price80"},
+  {id:"Infity_Price90",tag:"Ring",n:"Infinity Ring",p:90,s:1,img:"Infity_Price90"}]},
+bracelets:{t:"Bracelets",d:"Anti-tarnish bracelets",items:[
+  {id:"Bracelet_Price99_Count3",tag:"Bracelet",n:"Bracelet 01",p:99,s:3,img:"Bracelet_Price99_Count3"},
+  {id:"Bracelet_Price149",tag:"Bracelet",n:"Bracelet 02",p:149,s:1,img:"Bracelet_Price149"},
+  {id:"Bracelet_Price149_1",tag:"Bracelet",n:"Bracelet 03",p:149,s:1,img:"Bracelet_Price149_1"},
+  {id:"Bracelet_Price170",tag:"Bracelet",n:"Bracelet 04",p:170,s:1,img:"Bracelet_Price170"},
+  {id:"Bracelet_Price199",tag:"Bracelet",n:"Bracelet 05",p:199,s:1,img:"Bracelet_Price199"},
+  {id:"Bracelet_Price220",tag:"Bracelet",n:"Bracelet 06",p:220,s:1,img:"Bracelet_Price220"},
+  {id:"Bracelet_Price220_1",tag:"Bracelet",n:"Bracelet 07",p:220,s:1,img:"Bracelet_Price220_1"},
+  {id:"Bracelet_Price220_2",tag:"Bracelet",n:"Bracelet 08",p:220,s:1,img:"Bracelet_Price220_2"},
+  {id:"Bracelet_Price240",tag:"Bracelet",n:"Bracelet 09",p:240,s:1,img:"Bracelet_Price240"},
+  {id:"Bracelet_Price250",tag:"Bracelet",n:"Bracelet 10",p:250,s:1,img:"Bracelet_Price250"},
+  {id:"Bracelet_Price250_1",tag:"Bracelet",n:"Bracelet 11",p:250,s:1,img:"Bracelet_Price250_1"},
+  {id:"Bracelet_Price250_2",tag:"Bracelet",n:"Bracelet 12",p:250,s:1,img:"Bracelet_Price250_2"},
+  {id:"Bracelet_Price250_3",tag:"Bracelet",n:"Bracelet 13",p:250,s:1,img:"Bracelet_Price250_3"},
+  {id:"Bracelet_Price250_4",tag:"Bracelet",n:"Bracelet 14",p:250,s:1,img:"Bracelet_Price250_4"},
+  {id:"Bracelet_Price250_5",tag:"Bracelet",n:"Bracelet 15",p:250,s:1,img:"Bracelet_Price250_5"},
+  {id:"Bracelet_Price250_6",tag:"Bracelet",n:"Bracelet 16",p:250,s:1,img:"Bracelet_Price250_6"}]},
+kada:{t:"Kada Bangles",d:"Premium kada bangles",items:[
+  {id:"Kada_Price170_Count3",tag:"Kada bangle",n:"Kada 01",p:170,s:3,img:"Kada_Price170_Count3"},
+  {id:"Kada_Price199",tag:"Kada bangle",n:"Kada 02",p:199,s:1,img:"Kada_Price199"},
+  {id:"Kada_Price199_1",tag:"Kada bangle",n:"Kada 03",p:199,s:1,img:"Kada_Price199_1"},
+  {id:"Kada_Price199_2",tag:"Kada bangle",n:"Kada 04",p:199,s:1,img:"Kada_Price199_2"},
+  {id:"Kada_Price199_3",tag:"Kada bangle",n:"Kada 05",p:199,s:1,img:"Kada_Price199_3"},
+  {id:"Kada_Price199_4",tag:"Kada bangle",n:"Kada 06",p:199,s:1,img:"Kada_Price199_4"},
+  {id:"Kada_Price199_5",tag:"Kada bangle",n:"Kada 07",p:199,s:1,img:"Kada_Price199_5"},
+  {id:"Kada_Price199_6",tag:"Kada bangle",n:"Kada 08",p:199,s:1,img:"Kada_Price199_6"},
+  {id:"Kada_Price199_7",tag:"Kada bangle",n:"Kada 09",p:199,s:1,img:"Kada_Price199_7"},
+  {id:"Kada_Price199_8",tag:"Kada bangle",n:"Kada 10",p:199,s:1,img:"Kada_Price199_8"},
+  {id:"Kada_Price199_9",tag:"Kada bangle",n:"Kada 11",p:199,s:1,img:"Kada_Price199_9"},
+  {id:"Kada_Price199_10",tag:"Kada bangle",n:"Kada 12",p:199,s:1,img:"Kada_Price199_10"},
+  {id:"Kada_Price199_11",tag:"Kada bangle",n:"Kada 13",p:199,s:1,img:"Kada_Price199_11"},
+  {id:"Kada_Price199_12",tag:"Kada bangle",n:"Kada 14",p:199,s:1,img:"Kada_Price199_12"},
+  {id:"Kada_Price199_13",tag:"Kada bangle",n:"Kada 15",p:199,s:1,img:"Kada_Price199_13"},
+  {id:"Kada_Price199_14",tag:"Kada bangle",n:"Kada 16",p:199,s:1,img:"Kada_Price199_14"},
+  {id:"Kada_Price199_15",tag:"Kada bangle",n:"Kada 17",p:199,s:1,img:"Kada_Price199_15"},
+  {id:"Kada_Price199_16",tag:"Kada bangle",n:"Kada 18",p:199,s:1,img:"Kada_Price199_16"},
+  {id:"Kada_Price199_17",tag:"Kada bangle",n:"Kada 19",p:199,s:1,img:"Kada_Price199_17"},
+  {id:"Kada_Price199_18",tag:"Kada bangle",n:"Kada 20",p:199,s:1,img:"Kada_Price199_18"},
+  {id:"Kada_Price199_19",tag:"Kada bangle",n:"Kada 21",p:199,s:1,img:"Kada_Price199_19"},
+  {id:"Kada_Price199_20",tag:"Kada bangle",n:"Kada 22",p:199,s:1,img:"Kada_Price199_20"},
+  {id:"Kada_Price199_21",tag:"Kada bangle",n:"Kada 23",p:199,s:1,img:"Kada_Price199_21"},
+  {id:"Kada_Price199_22",tag:"Kada bangle",n:"Kada 24",p:199,s:1,img:"Kada_Price199_22"},
+  {id:"Kada_Price199_23",tag:"Kada bangle",n:"Kada 25",p:199,s:1,img:"Kada_Price199_23"},
+  {id:"Kada_Price199_24_Count5",tag:"Kada bangle",n:"Kada 26",p:199,s:5,img:"Kada_Price199_24_Count5"},
+  {id:"Kada_Price199_25",tag:"Kada bangle",n:"Kada 27",p:199,s:1,img:"Kada_Price199_25"},
+  {id:"Kada_Price210",tag:"Kada bangle",n:"Kada 28",p:210,s:1,img:"Kada_Price210"},
+  {id:"Kada_Price210_1",tag:"Kada bangle",n:"Kada 29",p:210,s:1,img:"Kada_Price210_1"},
+  {id:"Kada_Price240",tag:"Kada bangle",n:"Kada 30",p:240,s:1,img:"Kada_Price240"},
+  {id:"Kada_Price240_1",tag:"Kada bangle",n:"Kada 31",p:240,s:1,img:"Kada_Price240_1"},
+  {id:"Kada_Price240_2",tag:"Kada bangle",n:"Kada 32",p:240,s:1,img:"Kada_Price240_2"},
+  {id:"Kada_Price240_3",tag:"Kada bangle",n:"Kada 33",p:240,s:1,img:"Kada_Price240_3"},
+  {id:"Kada_Price240_4",tag:"Kada bangle",n:"Kada 34",p:240,s:1,img:"Kada_Price240_4"},
+  {id:"Kada_Price240_5",tag:"Kada bangle",n:"Kada 35",p:240,s:1,img:"Kada_Price240_5"},
+  {id:"Kada_Price250",tag:"Kada bangle",n:"Kada 36",p:250,s:1,img:"Kada_Price250"},
+  {id:"Kada_Price250_1",tag:"Kada bangle",n:"Kada 37",p:250,s:1,img:"Kada_Price250_1"},
+  {id:"Kada_Price250_2",tag:"Kada bangle",n:"Kada 38",p:250,s:1,img:"Kada_Price250_2"},
+  {id:"Kada_Price250_3",tag:"Kada bangle",n:"Kada 39",p:250,s:1,img:"Kada_Price250_3"},
+  {id:"Kada_Price250_4",tag:"Kada bangle",n:"Kada 40",p:250,s:1,img:"Kada_Price250_4"},
+  {id:"Kada_Price250_5",tag:"Kada bangle",n:"Kada 41",p:250,s:1,img:"Kada_Price250_5"},
+  {id:"Kada_Price250_6",tag:"Kada bangle",n:"Kada 42",p:250,s:1,img:"Kada_Price250_6"},
+  {id:"Kada_Price250_7",tag:"Kada bangle",n:"Kada 43",p:250,s:1,img:"Kada_Price250_7"},
+  {id:"Kada_Price250_8",tag:"Kada bangle",n:"Kada 44",p:250,s:1,img:"Kada_Price250_8"},
+  {id:"Kada_Price250_9",tag:"Kada bangle",n:"Kada 45",p:250,s:1,img:"Kada_Price250_9"},
+  {id:"Kada_Price250_10",tag:"Kada bangle",n:"Kada 46",p:250,s:1,img:"Kada_Price250_10"},
+  {id:"Kada_Price260",tag:"Kada bangle",n:"Kada 47",p:260,s:1,img:"Kada_Price260"},
+  {id:"Kada_Price260_1",tag:"Kada bangle",n:"Kada 48",p:260,s:1,img:"Kada_Price260_1"},
+  {id:"Kada_Price270_Count6",tag:"Kada bangle",n:"Kada 49",p:270,s:6,img:"Kada_Price270_Count6"},
+  {id:"Kada_Price295",tag:"Kada bangle",n:"Kada 50",p:295,s:1,img:"Kada_Price295"},
+  {id:"Kada_Price299_Count6",tag:"Kada bangle",n:"Kada 51",p:299,s:6,img:"Kada_Price299_Count6"},
+  {id:"Kada_Price350",tag:"Kada bangle",n:"Kada 52",p:350,s:1,img:"Kada_Price350"},
+  {id:"Kada_Price350_1_Count2",tag:"Kada bangle",n:"Kada 53",p:350,s:2,img:"Kada_Price350_1_Count2"},
+  {id:"Kada_Price350_2",tag:"Kada bangle",n:"Kada 54",p:350,s:1,img:"Kada_Price350_2"},
+  {id:"Kada_Price350_3",tag:"Kada bangle",n:"Kada 55",p:350,s:1,img:"Kada_Price350_3"}]},
+babykada:{t:"Baby Kada",d:"Kada for little ones",items:[
+  {id:"BabyKada_Price75",tag:"Baby kada",n:"Baby Kada",p:75,s:1,img:"BabyKada_Price75"}]},
+hair:{t:"Hair Accessories",d:"Clips and accessories",items:[{id:"hac",tag:"Hair accessory",n:"Hair Accessory",p:5}]}
 };
 var $=function(i){return document.getElementById(i)},cart={};
 try{cart=JSON.parse(localStorage.getItem("aara-cart"))||{}}catch(e){cart={}}
@@ -185,28 +307,30 @@ function save(){try{localStorage.setItem("aara-cart",JSON.stringify(cart))}catch
 function st(i){var s=i.s;if(s===0)return["Out of stock","out"];if(typeof s==="number"&&s<=5)return["Only "+s+" left","low"];return["In stock","ok"]}
 var DESC="Anti-tarnish and waterproof, with long-lasting shine. Elegant, trendy and easy to wear.";
 var EYE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+var IDX={};Object.keys(CATS).forEach(function(k){var c=CATS[k];(c.subs?Object.keys(c.subs).map(function(s){return c.subs[s]}):[c]).forEach(function(g){g.items.forEach(function(i){IDX[i.id]=i})})});
 function mx(i){return typeof i.s==="number"?i.s:99}
-function find(r){var a=r.split(":");return CATS[a[0]].items[a[1]]}
-function pic(i){return i.img?'<img class="zi" src="'+i.img+'" alt="'+i.n+'">':'<div class="mono zi">'+i.n.charAt(0)+'</div>'}
-function opts(i){return i.v?'<label>Colour<select>'+i.v.map(function(v){return"<option>"+v+"</option>"}).join("")+'</select></label>':""}
-function paint(b){var i=find(b.dataset.ref),sel=b.parentNode.querySelector("select"),v=sel?sel.value:"",l=cart[i.id+"|"+v],q=l?l.q:0;
-b.innerHTML=i.s===0?'<button class="btn" disabled>Unavailable</button>':q?'<div class="step"><button data-d="-1" aria-label="Remove one">\u2212</button><b>'+q+'</b><button data-d="1" aria-label="Add one"'+(q>=mx(i)?" disabled":"")+'>+</button></div>':'<button class="btn" data-d="1">Add to cart</button>'}
+function find(r){return IDX[r]}
+function pic(i){return i.img?'<img class="zi" src="'+(i.img.indexOf("/")<0?"images/"+i.img+".jpg":i.img)+'" alt="'+i.n+'" loading="lazy" decoding="async">':'<div class="mono zi">'+i.n.charAt(0)+'</div>'}
+function pr(i){return i.p==null?"Price on request":(i.note?"from ":"")+"\u20b9"+i.p+' <small>/ pc</small>'}
+function ask(i){return'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/917010828983?text='+encodeURIComponent("Hi Aara Dazzle, what is the price of "+i.n+"?")+'">Ask price on WhatsApp</a>'}
+function paint(b){var i=find(b.dataset.ref),l=cart[i.id+"|"],q=l?l.q:0;
+b.innerHTML=i.p==null?ask(i):i.s===0?'<button class="btn" disabled>Unavailable</button>':q?'<div class="step"><button data-d="-1" aria-label="Remove one">\u2212</button><b>'+q+'</b><button data-d="1" aria-label="Add one"'+(q>=mx(i)?" disabled":"")+'>+</button></div>':'<button class="btn" data-d="1">Add to cart</button>'}
 function paintAll(){document.querySelectorAll("[data-ref]").forEach(paint)}
-function renderCat(id){var c=CATS[id],h='<a class="back" href="#range">\u2190 All categories</a><h2>'+c.t+'</h2><p class="sub">'+c.d+'</p><div class="items">';
-c.items.forEach(function(i,x){var s=st(i),r=id+":"+x;
-h+='<div class="item"><button class="pic" data-view="'+r+'" aria-label="View '+i.n+'">'+pic(i)+'<span class="eye">'+EYE+'</span></button><div class="tag">'+i.tag+'</div><h3>'+i.n+'</h3><div class="price">'+(i.note?"from ":"")+'\u20b9'+i.p+' <small>/ pc</small></div><span class="badge '+s[1]+'">'+s[0]+'</span>'+opts(i)+'<div class="act" data-ref="'+r+'"></div></div>'});
-$("catpage").innerHTML=h+"</div>";paintAll()}
+function card(i){var s=st(i);return'<div class="item"><button class="pic" data-view="'+i.id+'" aria-label="View '+i.n+'">'+pic(i)+'<span class="eye">'+EYE+'</span></button><div class="tag">'+i.tag+'</div><h3>'+i.n+'</h3><div class="price">'+pr(i)+'</div><span class="badge '+s[1]+'">'+s[0]+'</span><div class="act" data-ref="'+i.id+'"></div></div>'}
+function renderCat(cid,sid){var c=CATS[cid],h;
+if(c.subs&&!sid){h='<a class="back" href="#range">\u2190 All categories</a><h2>'+c.t+'</h2><p class="sub">Choose a type.</p><div class="cats">'+Object.keys(c.subs).map(function(k){return'<a class="cat" href="#cat-'+cid+'-'+k+'"><h3>'+c.subs[k].t+'</h3></a>'}).join("")+'</div>'}
+else{var g=sid?c.subs[sid]:c;h='<a class="back" href="'+(sid?"#cat-"+cid:"#range")+'">\u2190 '+(sid?c.t:"All categories")+'</a><h2>'+g.t+'</h2><p class="sub">'+(sid?"":c.d)+'</p><div class="items">'+g.items.map(card).join("")+'</div>'}
+$("catpage").innerHTML=h;paintAll()}
 var zl=1;
 function zoom(n,e){var z=document.querySelector("#zbox .zi");if(!z)return;zl=Math.max(1,Math.min(3,n));var bx=$("zbox");if(e){var r=bx.getBoundingClientRect();z.style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%"}z.style.transform="scale("+zl+")";bx.style.cursor=zl>1?"zoom-out":"zoom-in"}
 function openPv(r){var i=find(r),s=st(i);zl=1;
-$("pvb").innerHTML='<div class="zoom"><div class="zbox" id="zbox">'+pic(i)+'</div><div class="zbtn"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">\u2212</button></div></div><div class="pvd"><div class="tag">'+i.tag+'</div><h2>'+i.n+'</h2><div class="price">'+(i.note?"from ":"")+'\u20b9'+i.p+' <small>/ pc</small></div><span class="badge '+s[1]+'">'+s[0]+'</span><p class="mute">'+(i.d||DESC)+(i.note?" "+i.note:"")+'</p>'+opts(i)+'<div><b>Order Quantity</b>'+(typeof i.s==="number"&&i.s>0?'<div class="mute">Maximum available: '+i.s+' units</div>':"")+'</div><div class="act" data-ref="'+r+'"></div></div>';
+$("pvb").innerHTML='<div class="zoom"><div class="zbox" id="zbox">'+pic(i)+'</div><div class="zbtn"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">\u2212</button></div></div><div class="pvd"><div class="tag">'+i.tag+'</div><h2>'+i.n+'</h2><div class="price">'+pr(i)+'</div><span class="badge '+s[1]+'">'+s[0]+'</span><p class="mute">'+(i.d||DESC)+(i.note?" "+i.note:"")+'</p>'+(i.p==null?"":'<div><b>Order Quantity</b>'+(typeof i.s==="number"&&i.s>0?'<div class="mute">Maximum available: '+i.s+' units</div>':"")+'</div>')+'<div class="act" data-ref="'+r+'"></div></div>';
 paintAll();$("pv").hidden=false;$("pvx").focus()}
 document.addEventListener("click",function(e){var t=e.target,b;
 if(b=t.closest("[data-view]")){openPv(b.dataset.view);return}
-if(b=t.closest("[data-ref] [data-d]")){var box=b.closest("[data-ref]"),i=find(box.dataset.ref),sel=box.parentNode.querySelector("select"),v=sel?sel.value:"",k=i.id+"|"+v,l=cart[k]||(cart[k]={n:i.n,v:v,p:i.p,q:0,max:mx(i)});l.max=mx(i);l.q=Math.max(0,Math.min(l.max,l.q+ +b.dataset.d));if(!l.q)delete cart[k];save();draw();return}
+if(b=t.closest("[data-ref] [data-d]")){var i=find(b.closest("[data-ref]").dataset.ref),k=i.id+"|",l=cart[k]||(cart[k]={n:i.n,v:"",p:i.p,q:0,max:mx(i)});l.max=mx(i);l.q=Math.max(0,Math.min(l.max,l.q+ +b.dataset.d));if(!l.q)delete cart[k];save();draw();return}
 if(b=t.closest("[data-z]")){zoom(zl+ +b.dataset.z);return}
 if(t.closest("#zbox")){zoom(zl>1?1:2,e)}});
-document.addEventListener("change",function(e){if(e.target.closest("#catpage,#pvb"))paintAll()});
 document.addEventListener("mousemove",function(e){if(zl>1&&e.target.closest("#zbox"))zoom(zl,e)});
 $("pvx").onclick=function(){$("pv").hidden=true};
 $("pv").onclick=function(e){if(e.target===this)this.hidden=true};
@@ -218,10 +342,9 @@ $("lines").addEventListener("click",function(e){var b=e.target.closest("[data-q]
 $("cartfab").onclick=function(){$("cart").hidden=false};$("cx").onclick=function(){$("cart").hidden=true};
 $("cart").onclick=function(e){if(e.target===this)this.hidden=true};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("cart").hidden=true;$("pv").hidden=true}});
-var map={"Earrings":"earrings","Chains":"chains","Bracelets":"bracelets","Rings":"rings","Anklets":"anklets","Hair accessories":"hair"};
-document.querySelectorAll(".cat").forEach(function(c){var id=map[c.querySelector("h3").textContent];if(!id)return;c.tabIndex=0;c.setAttribute("role","link");var g=document.createElement("span");g.className="go";g.textContent="View and order →";c.appendChild(g);var go=function(){location.hash="cat-"+id};c.onclick=go;c.onkeydown=function(e){if(e.key==="Enter")go()}});
-function route(){var h=location.hash.slice(1),m=/^cat-(\w+)$/.exec(h);
-if(m&&CATS[m[1]]){$("home").hidden=true;$("catpage").hidden=false;renderCat(m[1]);window.scrollTo(0,0)}
+$("cats").innerHTML=Object.keys(CATS).map(function(k){return'<a class="cat" href="#cat-'+k+'"><h3>'+CATS[k].t+'</h3><p>'+CATS[k].d+'</p></a>'}).join("");
+function route(){var h=location.hash.slice(1),m=/^cat-(\w+)(?:-(\w+))?$/.exec(h),c=m&&CATS[m[1]];
+if(c&&(!m[2]||(c.subs&&c.subs[m[2]]))){$("home").hidden=true;$("catpage").hidden=false;renderCat(m[1],m[2]);window.scrollTo(0,0)}
 else{$("catpage").hidden=true;$("home").hidden=false;var el=h&&$(h);if(el)el.scrollIntoView()}}
 addEventListener("hashchange",route);draw();route();
 })();
