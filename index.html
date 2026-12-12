@@ -77,6 +77,10 @@ textarea{min-height:90px;resize:vertical}
 .pvd{display:grid;gap:12px;align-content:start}
 .pvd h2{font-size:30px}
 .pvd p{margin:0}
+.info{background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:14px 16px;margin:0 0 18px;max-width:640px}
+.info h3{font-size:22px;color:var(--gold2)}
+.info p{margin:6px 0 0}
+.info .note{color:var(--gold2);font-size:15px}
 .badge{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid;justify-self:start}
 .ok{color:#8fd19e}.low{color:#f0c56a}.out{color:#e58a8a}
 .mute{color:var(--mute);font-size:14px}
@@ -201,16 +205,16 @@ earrings:{t:"Earrings",d:"Earring, ear cuff, 2nd stud",subs:{
   {id:"SecondStude_Price180_2",tag:"2nd stud",n:"2nd Stud 08",p:180,s:1,img:"SecondStude_Price180_2"},
   {id:"SecondStude_Price180_3",tag:"2nd stud",n:"2nd Stud 09",p:180,s:1,img:"SecondStude_Price180_3"}]}}},
 anklets:{t:"Anklets",d:"Anklet, kolusu",subs:{
- anklet:{t:"Anklet",items:[
+ anklet:{t:"Anklet",info:{t:"Anti-Tarnish Single Leg Anklet",d:"A stylish Western-inspired design, specially crafted to be worn on one leg only. ✨",note:"This product includes only ONE anklet (Single Leg), not a pair."},items:[
   {id:"Anklet_Price250",tag:"Anklet",n:"Anklet 01",p:250,s:1,img:"Anklet_Price250"},
   {id:"Anklet_Price250_Count2",tag:"Anklet",n:"Anklet 02",p:250,s:2,img:"Anklet_Price250_Count2"},
   {id:"Anklet_Price250_1",tag:"Anklet",n:"Anklet 03",p:250,s:1,img:"Anklet_Price250_1"},
   {id:"Anklet_Price270",tag:"Anklet",n:"Anklet 04",p:270,s:1,img:"Anklet_Price270"},
   {id:"Anklet_Price270_1",tag:"Anklet",n:"Anklet 05",p:270,s:1,img:"Anklet_Price270_1"}]},
  kolusu:{t:"Kolusu",items:[
-  {id:"Kolusu_Price199",tag:"Kolusu",n:"Kolusu 01",p:199,s:1,img:"Kolusu_Price199"},
-  {id:"Kolusu_Price270",tag:"Kolusu",n:"Kolusu 02",p:270,s:1,img:"Kolusu_Price270"},
-  {id:"Kolusu_Price270_1",tag:"Kolusu",n:"Kolusu 03",p:270,s:1,img:"Kolusu_Price270_1"}]}}},
+  {id:"Kolusu_Price199",tag:"Kolusu",n:"Kolusu 01",p:199,s:2,img:"Kolusu_Price199"},
+  {id:"Kolusu_Price270",tag:"Kolusu",n:"Kolusu 02",p:270,s:4,img:"Kolusu_Price270"},
+  {id:"Kolusu_Price270_1",tag:"Kolusu",n:"Kolusu 03",p:270,s:3,img:"Kolusu_Price270_1"}]}}},
 chains:{t:"Chains",d:"Chain, double-layer, rose gold",subs:{
  chain:{t:"Chain",items:[
   {id:"chn1",tag:"Chain",n:"Gold Heart Pendant Chain",p:99,img:"p03"},
@@ -319,7 +323,7 @@ function paintAll(){document.querySelectorAll("[data-ref]").forEach(paint)}
 function card(i){var s=st(i);return'<div class="item"><button class="pic" data-view="'+i.id+'" aria-label="View '+i.n+'">'+pic(i)+'<span class="eye">'+EYE+'</span></button><div class="tag">'+i.tag+'</div><h3>'+i.n+'</h3><div class="price">'+pr(i)+'</div><span class="badge '+s[1]+'">'+s[0]+'</span><div class="act" data-ref="'+i.id+'"></div></div>'}
 function renderCat(cid,sid){var c=CATS[cid],h;
 if(c.subs&&!sid){h='<a class="back" href="#range">\u2190 All categories</a><h2>'+c.t+'</h2><p class="sub">Choose a type.</p><div class="cats">'+Object.keys(c.subs).map(function(k){return'<a class="cat" href="#cat-'+cid+'-'+k+'"><h3>'+c.subs[k].t+'</h3></a>'}).join("")+'</div>'}
-else{var g=sid?c.subs[sid]:c;h='<a class="back" href="'+(sid?"#cat-"+cid:"#range")+'">\u2190 '+(sid?c.t:"All categories")+'</a><h2>'+g.t+'</h2><p class="sub">'+(sid?"":c.d)+'</p><div class="items">'+g.items.map(card).join("")+'</div>'}
+else{var g=sid?c.subs[sid]:c;h='<a class="back" href="'+(sid?"#cat-"+cid:"#range")+'">\u2190 '+(sid?c.t:"All categories")+'</a><h2>'+g.t+'</h2><p class="sub">'+(sid?"":c.d)+'</p>'+(g.info?'<div class="info"><h3>'+g.info.t+'</h3><p>'+g.info.d+'</p><p class="note"><b>Please Note:</b> '+g.info.note+'</p></div>':"")+'<div class="items">'+g.items.map(card).join("")+'</div>'}
 $("catpage").innerHTML=h;paintAll()}
 var zl=1;
 function zoom(n,e){var z=document.querySelector("#zbox .zi");if(!z)return;zl=Math.max(1,Math.min(3,n));var bx=$("zbox");if(e){var r=bx.getBoundingClientRect();z.style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%"}z.style.transform="scale("+zl+")";bx.style.cursor=zl>1?"zoom-out":"zoom-in"}
