@@ -21,7 +21,8 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 .btn:hover{background:var(--gold2)}
 .btn.ghost{background:none;color:var(--gold2);border:1px solid var(--gold)}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.hero{padding:56px 0 64px;border-bottom:1px solid var(--line)}
+.hero{--hero:url(images/header.jpg);position:relative;overflow:hidden;padding:72px 28px 80px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(90deg,#14100cf5 0%,#14100cd6 35%,#14100c59 68%,#14100c1a 100%),var(--hero) right center/cover no-repeat #14100c}
+@media(max-width:640px){.hero{padding:48px 20px 56px;background:linear-gradient(180deg,#14100cd9 0%,#14100cb3 55%,#14100ce6 100%),var(--hero) 70% center/cover no-repeat #14100c}}
 .hero h1{font-size:clamp(40px,9vw,84px);max-width:11ch;color:var(--gold2)}
 .hero p{max-width:46ch;color:var(--mute);font-size:18px;margin:20px 0 28px}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
