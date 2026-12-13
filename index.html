@@ -92,6 +92,22 @@ textarea{min-height:90px;resize:vertical}
 .panel{width:min(420px,100%);height:100%;background:var(--bg);border-left:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;overflow:auto}
 .line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border-bottom:1px solid var(--line);padding-bottom:12px}
 .qty{display:flex;align-items:center;gap:10px}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold2);cursor:pointer;font-size:18px}
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.reel{display:grid;place-content:center;justify-items:center;gap:8px;aspect-ratio:4/5;border:1px solid var(--line);border-radius:14px;text-decoration:none;text-align:center;background:linear-gradient(160deg,#2a2218,#14100c)}
+.reel:hover{border-color:var(--gold)}
+.reel .play{width:56px;height:56px;border-radius:50%;background:var(--gold);color:#1a130a;display:grid;place-items:center}
+.reel small{color:var(--mute)}
+.reel{display:block;position:relative;overflow:hidden;background:#000}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .play{position:absolute;right:10px;top:10px;width:34px;height:34px;background:#14100ccc;color:var(--gold2)}
+.reel b{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;text-align:left;font-weight:500;color:var(--cream);background:linear-gradient(transparent,#14100cf0)}
+.rvs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.rv{flex:0 0 min(250px,72%);margin:0;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rv img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;cursor:zoom-in}
+.rv figcaption{padding:10px 12px;font-size:14px;color:var(--gold2)}
+#lb{position:fixed;inset:0;z-index:50;background:#000d;display:grid;place-items:center;padding:16px;cursor:zoom-out}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
 footer{padding:36px 0 48px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:14px}
 </style>
 </head>
@@ -135,6 +151,27 @@ footer{padding:36px 0 48px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12p
     <li><div><b>Confirm and pay</b><span>Confirm your order with us and complete the payment.</span></div></li>
     <li><div><b>Receive by courier</b><span>Your order is packed with care and shipped to your door.</span></div></li>
   </ol>
+</section>
+
+<section id="instagram">
+  <h2>Follow us on Instagram</h2>
+  <p class="sub">New designs and styling reels from @theaaradazzle.</p>
+  <div class="reels">
+    <a class="reel" href="https://www.instagram.com/reel/Dg5F3cKzBOs/" target="_blank" rel="noopener"><img src="images/reel1.jpg" alt="Crystal Vine reel cover" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Crystal Vine</b></a>
+    <a class="reel" href="https://www.instagram.com/reel/Dgu8viVzmm2/" target="_blank" rel="noopener"><img src="images/reel2.jpg" alt="Premium Kada reel cover" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Premium Kada</b></a>
+    <a class="reel" href="https://www.instagram.com/reel/DgtYbknzemS/" target="_blank" rel="noopener"><img src="images/reel3.jpg" alt="Temple Jimiki reel cover" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Temple Jimiki</b></a>
+  </div>
+  <p style="margin:22px 0 0"><a class="btn ghost" href="https://instagram.com/theaaradazzle" target="_blank" rel="noopener">Visit @theaaradazzle</a></p>
+</section>
+
+<section id="reviews">
+  <h2>Customer love</h2>
+  <p class="sub">Stories our customers shared with us. Tap a photo to view it bigger.</p>
+  <div class="rvs">
+    <figure class="rv"><img src="images/review-keerthi.jpg" alt="Customer review from Keerthi, Karur" loading="lazy"><figcaption>Keerthi, Karur</figcaption></figure>
+    <figure class="rv"><img src="images/review-mahesh.jpg" alt="Customer review from Mahesh, Kerala" loading="lazy"><figcaption>Mahesh, Kerala</figcaption></figure>
+    <figure class="rv"><img src="images/review-kowsi.jpg" alt="Customer review from Kowsi, Tenkasi" loading="lazy"><figcaption>Kowsi, Tenkasi</figcaption></figure>
+  </div>
 </section>
 
 <section id="enquiry">
@@ -460,5 +497,7 @@ document.getElementById('f').addEventListener('submit',function(e){
   window.open('https://wa.me/917010828983?text='+encodeURIComponent(t),'_blank','noopener');
 });
 </script>
+<div id="lb" hidden role="dialog" aria-label="Review photo"><img alt=""></div>
+<script>(function(){var lb=document.getElementById("lb"),im=lb.querySelector("img");document.querySelectorAll(".rv img").forEach(function(i){i.onclick=function(){im.src=i.src;im.alt=i.alt;lb.hidden=false}});lb.onclick=function(){lb.hidden=true};document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.hidden=true})})();</script>
 </body>
 </html>
